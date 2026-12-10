@@ -42,10 +42,8 @@ export const login = async (req, res) => {
     return res.status(401).json({ error: "Virheelliset tunnukset" });
   }
 
-  // Створюємо підписаний токен, який діє заданий час (JWT_EXPIRES_IN)
-  const token = jwt.sign({ email }, jwtSecret, {
-    expiresIn: process.env.JWT_EXPIRES_IN || "1d",
-  });
+  // Токен без терміну дії, якщо JWT_EXPIRES_IN порожній. Вийти з усіх сесій: змінити JWT_SECRET
+  const token = jwt.sign({ email }, jwtSecret, process.env.JWT_EXPIRES_IN ? { expiresIn: process.env.JWT_EXPIRES_IN } : {});
   // Забороняємо браузеру кешувати відповідь з токеном
   res.set("Cache-Control", "no-store");
   res.json({ token });

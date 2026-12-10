@@ -26,7 +26,7 @@ export function isValidSecretKey(key) {
  */
 export function setAdminAccessSession(key) {
   if (isValidSecretKey(key)) {
-    sessionStorage.setItem(ADMIN_SECRET_STORAGE_KEY, key.trim())
+    localStorage.setItem(ADMIN_SECRET_STORAGE_KEY, key.trim())
     return true
   }
   return false
@@ -36,7 +36,7 @@ export function setAdminAccessSession(key) {
  * Checks if the current session has valid secret key authorization.
  */
 export function hasAdminAccessSession() {
-  const storedKey = sessionStorage.getItem(ADMIN_SECRET_STORAGE_KEY)
+  const storedKey = localStorage.getItem(ADMIN_SECRET_STORAGE_KEY)
   return isValidSecretKey(storedKey)
 }
 
@@ -44,6 +44,6 @@ export function hasAdminAccessSession() {
  * Clears both the admin session key and auth JWT token.
  */
 export function clearAdminSession() {
-  sessionStorage.removeItem(ADMIN_SECRET_STORAGE_KEY)
+  localStorage.removeItem(ADMIN_SECRET_STORAGE_KEY)
   localStorage.removeItem('token')
 }
